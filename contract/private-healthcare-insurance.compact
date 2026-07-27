@@ -1,0 +1,101 @@
+// Compact Smart Contract for Private Healthcare Insurance Claim Platform on Midnight Blockchain
+
+pragma language_version 0.23.0;
+
+export enum ClaimStatus {
+  Submitted,
+  UnderReview,
+  EligibilityVerified,
+  DocumentsRequested,
+  Approved,
+  Rejected,
+  PaymentProcessing,
+  Paid
+}
+
+export ledger activeClaimId: Uint<64>;
+export ledger publicProviderId: Bytes<32>;
+export ledger lastSubmissionTime: Uint<64>;
+export ledger currentClaimStatus: ClaimStatus;
+export ledger isApproved: Boolean;
+export ledger isPaid: Boolean;
+export ledger lastEventTimestamp: Uint<64>;
+export ledger lastDisclosedEligibility: Boolean;
+
+witness getPrivatePatientId(): Bytes<32>;
+witness getPrivatePolicyNumber(): Bytes<32>;
+witness getPrivateDiagnosisHash(): Bytes<32>;
+witness getPrivateClaimAmount(): Uint<64>;
+witness getPrivateMedicalEvidenceHash(): Bytes<32>;
+
+witness getPrivatePolicyActive(): Boolean;
+witness getPrivateCoverageLimit(): Uint<64>;
+witness getPrivateSecretToken(): Bytes<32>;
+
+witness getPrivateDocumentHash(): Bytes<32>;
+witness getConfidentialRejectionReason(): Bytes<32>;
+
+export circuit submitClaim(timestamp: Uint<64>): Uint<64> {
+  assert(getPrivateClaimAmount() > 0, "Claim amount must be greater than zero");
+  
+  activeClaimId = (activeClaimId + 1) as Uint<64>;
+  lastSubmissionTime = disclose(timestamp);
+  currentClaimStatus = ClaimStatus.Submitted;
+  lastEventTimestamp = disclose(timestamp);
+  isApproved = false;
+  isPaid = false;
+
+  return activeClaimId;
+}
+
+export circuit verifyEligibility(): Boolean {
+  const isEligible = getPrivatePolicyActive() && (getPrivateClaimAmount() <= getPrivateCoverageLimit());
+  const disclosedResult = disclose(isEligible);
+  lastDisclosedEligibility = disclosedResult;
+  
+  if (disclosedResult) {
+    currentClaimStatus = ClaimStatus.EligibilityVerified;
+  }
+  
+  return disclosedResult;
+}
+
+export circuit updateClaimStatus(newStatus: ClaimStatus, timestamp: Uint<64>): ClaimStatus {
+  const disclosedStatus = disclose(newStatus);
+  currentClaimStatus = disclosedStatus;
+  lastEventTimestamp = disclose(timestamp);
+  return disclosedStatus;
+}
+
+export circuit approveClaim(timestamp: Uint<64>): Boolean {
+  assert(lastDisclosedEligibility, "Eligibility must be verified before approval");
+  isApproved = true;
+  currentClaimStatus = ClaimStatus.Approved;
+  lastEventTimestamp = disclose(timestamp);
+  return disclose(true);
+}
+
+export circuit rejectClaim(timestamp: Uint<64>): Boolean {
+  const reasonHash = getConfidentialRejectionReason();
+  assert(reasonHash != pad(32, ""), "Rejection reason must be provided privately");
+  isApproved = false;
+  currentClaimStatus = ClaimStatus.Rejected;
+  lastEventTimestamp = disclose(timestamp);
+  return disclose(false);
+}
+
+export circuit uploadPrivateDocument(timestamp: Uint<64>): Bytes<32> {
+  const docHash = getPrivateDocumentHash();
+  assert(docHash != pad(32, ""), "Document hash cannot be empty");
+  currentClaimStatus = ClaimStatus.UnderReview;
+  lastEventTimestamp = disclose(timestamp);
+  return disclose(docHash);
+}
+
+export circuit completePayment(timestamp: Uint<64>): Boolean {
+  assert(isApproved, "Claim must be approved before payment completion");
+  isPaid = true;
+  currentClaimStatus = ClaimStatus.Paid;
+  lastEventTimestamp = disclose(timestamp);
+  return disclose(true);
+}
