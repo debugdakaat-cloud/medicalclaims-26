@@ -1,23 +1,25 @@
-/* Vanilla CSS Styling for Private Healthcare Insurance Platform */
+@import "tailwindcss";
 
-:root {
-  --primary-sky: #0284c7;
-  --primary-sky-hover: #0369a1;
-  --medical-emerald: #059669;
-  --medical-emerald-light: #d1fae5;
-  --purple-accent: #7c3aed;
-  --slate-dark: #0f172a;
-  --bg-slate: #f8fafc;
-  --glass-bg: rgba(255, 255, 255, 0.85);
-  --glass-border: rgba(226, 232, 240, 0.8);
-}
+@layer base {
+  :root {
+    --primary-sky: #0284c7;
+    --primary-sky-hover: #0369a1;
+    --medical-emerald: #059669;
+    --medical-emerald-light: #d1fae5;
+    --purple-accent: #7c3aed;
+    --slate-dark: #0f172a;
+    --bg-slate: #f8fafc;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(226, 232, 240, 0.8);
+  }
 
-body {
-  margin: 0;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-slate);
-  color: var(--slate-dark);
-  -webkit-font-smoothing: antialiased;
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
 }
 
 .glass-panel {
