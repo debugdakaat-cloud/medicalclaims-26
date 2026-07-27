@@ -1,0 +1,31 @@
+{
+  "name": "private-healthcare-insurance",
+  "version": "1.0.0",
+  "description": "Privacy-preserving healthcare insurance claim platform on Midnight Blockchain using Compact & ZK Proofs",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "compile": "wsl --exec bash -c \"export PATH=/home/userarya/.local/bin:$PATH; cd /home/userarya/midnight-projects/private-healthcare-insurance && compact compile contract/private-healthcare-insurance.compact src/managed/private-healthcare-insurance\"",
+    "setup": "node --loader ts-node/esm scripts/setup.ts",
+    "cli": "node --loader ts-node/esm src/cli/index.ts",
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.474.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "vitest": "^3.0.4"
+  }
+}
