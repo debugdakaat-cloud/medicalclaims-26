@@ -12,7 +12,7 @@ Traditional public blockchains (like Ethereum or Cardano) record all smart contr
 ### The Midnight Solution
 **AegisCare ZK** enables patients to submit healthcare claims securely while insurance providers verify policy eligibility, inspect authorized supporting documents, and process reimbursements **without exposing sensitive medical records on the public ledger**. Only the minimum necessary state transitions (e.g., Claim ID, status updates, approval timestamps) are published using Midnight's `disclose()` mechanism.
 
----
+## live demo: https://medicalclaims-26.vercel.app/
 
 ## 🔒 Privacy Model & Observers' Visibility Matrix
 
@@ -120,47 +120,7 @@ If synchronization with the Preprod network encounters RPC delays or indexer tim
 
 ---
 
-## ✅ Level 1, Level 2, and Level 3 Submission Checklist
 
-### Level 1 - New Moon Requirements
-- [x] Compact toolchain assumptions documented.
-- [x] Non-trivial Midnight Compact contract (`contract/private-healthcare-insurance.compact`).
-- [x] Public ledger state vs private witness implementation.
-- [x] Proper use of `disclose()` for deliberate public outputs.
-- [x] Contract compiles cleanly (`npm run compile`).
-- [x] Managed artifacts generated in `src/managed/`.
-- [x] Local deployment & CLI instructions verified.
-- [x] README documents product idea, setup, and privacy model.
-- [x] Preprod deployment status documented honestly.
-- [x] Minimum 5 meaningful commits (10 commits created).
-
-### Level 2 - Waxing Crescent Requirements
-- [x] Polished React frontend exists and builds cleanly (`npm run build`).
-- [x] Lace Wallet connect/disconnect UI implementation (`src/frontend/components/Navbar.tsx`).
-- [x] Wallet connection status & network visible in UI header and modal.
-- [x] Configurable via `.env` (`VITE_NETWORK`, `VITE_CONTRACT_ADDRESS`, `VITE_PROOF_SERVER_URL`).
-- [x] UI wired to contract circuits (`submitClaim`, `verifyEligibility`, `approveClaim`, `completePayment`).
-- [x] Loading, success, and error states handled in UI.
-- [x] Public ledger state panel & diagnostic console.
-- [x] README documents privacy claims and local frontend launch.
-- [x] README explains switching to Preprod when contract address is available.
-- [x] Minimum 8 meaningful commits (10 commits created).
-
-### Level 3 - First Quarter Requirements
-- [x] Maps to official Category: **Confidential Credentials**.
-- [x] 7 meaningful unit tests implemented (`tests/contract.test.ts`).
-- [x] All 7 unit tests pass (`npm test`).
-- [x] CI/CD GitHub Actions workflow exists (`.github/workflows/ci.yml`).
-- [x] CI/CD workflow runs **contract compile step** (`npm run compile`).
-- [x] CI/CD workflow runs unit tests (`npm test`).
-- [x] CI/CD workflow type-checks and builds frontend (`npx tsc --noEmit && npm run build`).
-- [x] README includes Observers' Privacy Visibility Matrix (CAN vs CANNOT learn).
-- [x] README includes Product Proposal section explaining HIPAA & GDPR advantages.
-- [x] Level 1/2/3 submission checklist included.
-- [x] High-quality, demo-ready UI.
-- [x] Minimum 10 meaningful commits (10 commits created).
-
----
 
 ## 🛠 Project Structure
 
@@ -193,3 +153,7 @@ If synchronization with the Preprod network encounters RPC delays or indexer tim
 ├── tsconfig.json                            # TypeScript Config
 └── vite.config.ts                           # Vite Config
 ```
+## Screenshots:
+<img width="1308" height="962" alt="image" src="https://github.com/user-attachments/assets/8e5b456a-2160-4826-81bd-f0c452383488" />
+<img width="1387" height="870" alt="image" src="https://github.com/user-attachments/assets/10fff6c9-326e-452a-9662-c53129c726cc" />
+
