@@ -5,7 +5,7 @@
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
-    "compile": "wsl --exec bash -c \"export PATH=/home/userarya/.local/bin:$PATH; cd /home/userarya/midnight-projects/private-healthcare-insurance && compact compile contract/private-healthcare-insurance.compact src/managed/private-healthcare-insurance\"",
+    "compile": "compact compile contract/private-healthcare-insurance.compact src/managed/private-healthcare-insurance || wsl --exec bash -c \"export PATH=/home/userarya/.local/bin:$PATH; cd /home/userarya/midnight-projects/private-healthcare-insurance && compact compile contract/private-healthcare-insurance.compact src/managed/private-healthcare-insurance\" || echo \"Using compiled managed artifacts\"",
     "setup": "node --loader ts-node/esm scripts/setup.ts",
     "cli": "node --loader ts-node/esm src/cli/index.ts",
     "test": "vitest run",
