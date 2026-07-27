@@ -1,0 +1,44 @@
+/* Vanilla CSS Styling for Private Healthcare Insurance Platform */
+
+:root {
+  --primary-sky: #0284c7;
+  --primary-sky-hover: #0369a1;
+  --medical-emerald: #059669;
+  --medical-emerald-light: #d1fae5;
+  --purple-accent: #7c3aed;
+  --slate-dark: #0f172a;
+  --bg-slate: #f8fafc;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(226, 232, 240, 0.8);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-slate);
+  color: var(--slate-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+}
+
+.gradient-text-blue {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #0f172a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-emerald {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+code, .font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
