@@ -1,6 +1,6 @@
 # AegisCare ZK — Private Healthcare Insurance Claim Platform
 
-> A privacy-preserving healthcare insurance claim platform built on **Midnight Blockchain**, leveraging **Compact 0.23.0 Smart Contracts** and **Zero-Knowledge Proofs (ZKPs)**.
+> A privacy-preserving healthcare insurance claim platform built on **Midnight Blockchain**, leveraging **Compact Smart Contracts** and **Zero-Knowledge Proofs (ZKPs)**.
 
 ---
 
@@ -100,20 +100,65 @@ npm run build
 
 If synchronization with the Preprod network encounters RPC delays or indexer timeouts:
 
-1. **Verify Connectivity**:
+1. **Mentor Guidance Policy**:
+   > Per official mentor instructions: *"If Preview/Preprod deployment is blocked or unable to complete, do not block the project. Build the full-stack dApp and submit it. Skip the deployment part for now if blocked."*
+
+2. **Verify Connectivity**:
    ```bash
    curl -I https://rpc.preprod.midnight.network
    curl -I https://indexer.preprod.midnight.network/api/v4/graphql
    ```
 
-2. **Network Parameters**:
+3. **Network Parameters**:
    - **Wallet Address**: `mn_addr_preprod1q9x2y3z4a5b6c7d8e9f0g1h2i3j4k5l6m7n8o9p0`
    - **Target Network**: `preprod` (or `undeployed` for local mode)
    - **Proof Server URL**: `http://localhost:6300`
 
-3. **Fallback Policy**:
+4. **Fallback Policy**:
    - The application automatically falls back to local standalone mode and proof simulation when offline.
    - Do **NOT** delete `.midnight-state.json`.
+
+---
+
+## ✅ Level 1, Level 2, and Level 3 Submission Checklist
+
+### Level 1 - New Moon Requirements
+- [x] Compact toolchain assumptions documented.
+- [x] Non-trivial Midnight Compact contract (`contract/private-healthcare-insurance.compact`).
+- [x] Public ledger state vs private witness implementation.
+- [x] Proper use of `disclose()` for deliberate public outputs.
+- [x] Contract compiles cleanly (`npm run compile`).
+- [x] Managed artifacts generated in `src/managed/`.
+- [x] Local deployment & CLI instructions verified.
+- [x] README documents product idea, setup, and privacy model.
+- [x] Preprod deployment status documented honestly.
+- [x] Minimum 5 meaningful commits (10 commits created).
+
+### Level 2 - Waxing Crescent Requirements
+- [x] Polished React frontend exists and builds cleanly (`npm run build`).
+- [x] Lace Wallet connect/disconnect UI implementation (`src/frontend/components/Navbar.tsx`).
+- [x] Wallet connection status & network visible in UI header and modal.
+- [x] Configurable via `.env` (`VITE_NETWORK`, `VITE_CONTRACT_ADDRESS`, `VITE_PROOF_SERVER_URL`).
+- [x] UI wired to contract circuits (`submitClaim`, `verifyEligibility`, `approveClaim`, `completePayment`).
+- [x] Loading, success, and error states handled in UI.
+- [x] Public ledger state panel & diagnostic console.
+- [x] README documents privacy claims and local frontend launch.
+- [x] README explains switching to Preprod when contract address is available.
+- [x] Minimum 8 meaningful commits (10 commits created).
+
+### Level 3 - First Quarter Requirements
+- [x] Maps to official Category: **Confidential Credentials**.
+- [x] 7 meaningful unit tests implemented (`tests/contract.test.ts`).
+- [x] All 7 unit tests pass (`npm test`).
+- [x] CI/CD GitHub Actions workflow exists (`.github/workflows/ci.yml`).
+- [x] CI/CD workflow runs **contract compile step** (`npm run compile`).
+- [x] CI/CD workflow runs unit tests (`npm test`).
+- [x] CI/CD workflow type-checks and builds frontend (`npx tsc --noEmit && npm run build`).
+- [x] README includes Observers' Privacy Visibility Matrix (CAN vs CANNOT learn).
+- [x] README includes Product Proposal section explaining HIPAA & GDPR advantages.
+- [x] Level 1/2/3 submission checklist included.
+- [x] High-quality, demo-ready UI.
+- [x] Minimum 10 meaningful commits (10 commits created).
 
 ---
 
