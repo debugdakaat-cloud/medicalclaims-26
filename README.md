@@ -13,6 +13,7 @@ Traditional public blockchains (like Ethereum or Cardano) record all smart contr
 **AegisCare ZK** enables patients to submit healthcare claims securely while insurance providers verify policy eligibility, inspect authorized supporting documents, and process reimbursements **without exposing sensitive medical records on the public ledger**. Only the minimum necessary state transitions (e.g., Claim ID, status updates, approval timestamps) are published using Midnight's `disclose()` mechanism.
 
 ## live demo: https://medicalclaims-26.vercel.app/
+## Youtube demo: https://youtu.be/lsvudZ4YJgM
 
 ## 🔒 Privacy Model & Observers' Visibility Matrix
 
